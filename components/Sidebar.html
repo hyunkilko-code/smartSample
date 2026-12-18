@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>사이드 메뉴</title>
+<link rel="stylesheet" href="assets/ep3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.nv{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:8px;font-size:13px;color:#AEB6C6;text-decoration:none}
+.nv:hover{background:#2C2C2A;color:#fff}
+.nv.on{background:#FDD000;color:#1C1C1B;font-weight:700}
+.gh{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border:0;border-radius:8px;background:none;font:inherit;font-size:14px;font-weight:500;color:#D5DAE3;cursor:pointer;width:100%}
+.gh:hover{background:#2C2C2A;color:#fff}
+.gh .cv{display:flex;transition:transform .15s}
+.gh.open .cv{transform:rotate(180deg)}
+.gh.cur{color:#fff}
+.rl{width:44px;height:44px;border-radius:10px;border:0;background:none;color:#AEB6C6;display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.rl:hover{background:#2C2C2A;color:#fff}
+.rl.on{background:#FDD000;color:#1C1C1B}
+</style>
+</helmet>
+<nav aria-label="주 메뉴" style="width: {{w}}; min-height: 100vh; height: 100%; background: #1C1C1B; padding: 16px 12px; display: flex; flex-direction: column; gap: 14px; font-family: 'Noto Sans KR', system-ui, sans-serif; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 10px; justify-content: space-between; min-height: 40px">
+<sc-if value="{{expanded}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="background: #FFFFFF; border-radius: 10px; padding: 7px 10px; display: inline-flex; align-self: flex-start"><img src="assets/megacoffee-logo.png" alt="메가MGC커피" style="height: 22px; width: auto; display: block"></div>
+<div style="font-size: 11px; color: #8D96A8; padding-left: 2px">EasyPOS 가맹본부 백오피스</div>
+</div>
+</sc-if>
+<button class="rl" style="width: 36px; height: 36px; margin: 0 auto" onClick="{{toggleAll}}" aria-label="{{toggleLabel}}" title="{{toggleLabel}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+</div>
+<sc-if value="{{expanded}}" hint-placeholder-val="{{true}}">
+<label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8D96A8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="inp" style="width: 100%; background: #2C2C2A; border-color: #3A3A37; color: #FFFFFF" placeholder="메뉴 검색" aria-label="메뉴 검색"></label>
+<div style="font-size: 11px; font-weight: 700; color: #6F7A8F; padding: 4px 10px 0; letter-spacing: 0.5px">기초정보</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<a class="{{c_dash}}" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg><span>홈 대시보드</span></a>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<button class="{{g_prod}}" onClick="{{t_prod}}" aria-expanded="{{o_prod}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v8"></path></svg><span style="flex: 1; text-align: left">상품관리</span><span class="cv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></button>
+<sc-if value="{{o_prod}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 2px 0 6px 12px; margin-left: 20px; border-left: 1px solid #3A3A37">
+<a class="{{c_pr}}" href="ProductRegister.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"></path><circle cx="8.5" cy="8.5" r="1.5"></circle></svg><span>상품등록</span></a>
+<a class="{{c_pc}}" href="ProductCategory.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4z"></path><path d="M4 12l8 4 8-4M4 16l8 4 8-4"></path></svg><span>상품분류관리</span></a>
+<a class="{{c_poc}}" href="ProductOrderClass.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"></path></svg><span>상품오더분류관리</span></a>
+<a class="{{c_om}}" href="OrderManage.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4h6v3H9zM9 12h6M9 16h4"></path></svg><span>오더관리</span></a>
+<a class="{{c_sps}}" href="StoreProductStatus.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"></rect><circle cx="16" cy="12" r="3"></circle></svg><span>매장별 상품상태 변경</span></a>
+<a class="{{c_rm}}" href="RecommendMenu.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"></path></svg><span>추천메뉴관리</span></a>
+</div>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<button class="{{g_touch}}" onClick="{{t_touch}}" aria-expanded="{{o_touch}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg><span style="flex: 1; text-align: left">터치키관리</span><span class="cv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></button>
+<sc-if value="{{o_touch}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 2px 0 6px 12px; margin-left: 20px; border-left: 1px solid #3A3A37">
+<a class="{{c_tkg}}" href="TouchKeyGroup.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg><span>터치키관리(그룹별)</span></a>
+<a class="{{c_tkr}}" href="TouchKeyReserve.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11V7a2 2 0 00-2-2H6a2 2 0 00-2 2v11a2 2 0 002 2h5M4 10h16M9 3v4M15 3v4"></path><circle cx="17" cy="17" r="4"></circle><path d="M17 15.5V17l1 1"></path></svg><span>터치키상품 예약변경</span></a>
+<a class="{{c_gtkr}}" href="GroupTouchKeyReserve.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"></circle><path d="M3 19c0-3 3-5 6-5s6 2 6 5M16 6a3 3 0 010 6M18 14c2 .5 3 2.5 3 5"></path></svg><span>그룹 터치키 예약변경</span></a>
+<a class="{{c_kk}}" href="KioskKeyTop.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="15" rx="2"></rect><path d="M9 21h6M12 18v3M9 7h6M9 11h6"></path></svg><span>키오스크키관리(상위)</span></a>
+</div>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<button class="{{g_event}}" onClick="{{t_event}}" aria-expanded="{{o_event}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"></rect><path d="M3 9h18v-3H3zM12 6v14M12 6C10 2 6 3 8 6M12 6c2-4 6-3 4 0"></path></svg><span style="flex: 1; text-align: left">이벤트·프로모션</span><span class="cv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></button>
+<sc-if value="{{o_event}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 2px 0 6px 12px; margin-left: 20px; border-left: 1px solid #3A3A37">
+<a class="{{c_promo}}" href="Promotion.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"></rect><path d="M3 9h18v-3H3zM12 6v14M12 6C10 2 6 3 8 6M12 6c2-4 6-3 4 0"></path></svg><span>프로모션관리</span></a>
+<a class="{{c_ev}}" href="EventManage.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg><span>행사관리</span></a>
+<a class="{{c_evp}}" href="EventProduct.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4z"></path><path d="M10 7v10"></path></svg><span>행사상품등록</span></a>
+</div>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<button class="{{g_pos}}" onClick="{{t_pos}}" aria-expanded="{{o_pos}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg><span style="flex: 1; text-align: left">POS관리</span><span class="cv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></button>
+<sc-if value="{{o_pos}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 2px 0 6px 12px; margin-left: 20px; border-left: 1px solid #3A3A37">
+<a class="{{c_kp}}" href="KitchenPrinter.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5v-7h14v7h-2M7 14h10v6H7z"></path></svg><span>주방프린터 관리</span></a>
+<a class="{{c_img}}" href="PosImage.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-9 8"></path></svg><span>POS이미지관리(그룹별)</span></a>
+</div>
+</sc-if>
+</div>
+</div>
+<div style="display: flex; gap: 6px; padding: 0 4px"><button class="btn sm g" style="color: #8D96A8" onClick="{{openAll}}">모두 펼치기</button><button class="btn sm g" style="color: #8D96A8" onClick="{{closeAll}}">모두 접기</button></div>
+</sc-if>
+<sc-if value="{{collapsed}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: center">
+<a class="{{r_dash}}" href="index.html" title="홈 대시보드" aria-label="홈 대시보드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg></a>
+<button class="{{r_prod}}" onClick="{{x_prod}}" title="상품관리" aria-label="상품관리 펼치기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v8"></path></svg></button>
+<button class="{{r_touch}}" onClick="{{x_touch}}" title="터치키관리" aria-label="터치키관리 펼치기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg></button>
+<button class="{{r_event}}" onClick="{{x_event}}" title="이벤트·프로모션" aria-label="이벤트·프로모션 펼치기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"></rect><path d="M3 9h18v-3H3zM12 6v14M12 6C10 2 6 3 8 6M12 6c2-4 6-3 4 0"></path></svg></button>
+<button class="{{r_pos}}" onClick="{{x_pos}}" title="POS관리" aria-label="POS관리 펼치기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></button>
+</div>
+</sc-if>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: #2C2C2A; justify-content: center">
+<div style="width: 32px; height: 32px; border-radius: 50%; background: #4A4A46; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: none">이</div>
+<sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><div style="min-width: 0; flex: 1"><div style="font-size: 13px; font-weight: 700; color: #FFFFFF">이병현님</div><div style="font-size: 11px; color: #8D96A8">메가MGC커피 본사 · 관리자</div></div></sc-if>
+</div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"text","default":"dash"},"$preview":{"width":256,"height":1000}}'>
+class Component extends DCLogic {
+state = { collapsed: false, open: null };
+renderVals() {
+const a = this.props.active ?? 'dash';
+const gof = {'dash': '', 'pr': 'prod', 'pc': 'prod', 'poc': 'prod', 'om': 'prod', 'sps': 'prod', 'rm': 'prod', 'tkg': 'touch', 'tkr': 'touch', 'gtkr': 'touch', 'kk': 'touch', 'promo': 'event', 'ev': 'event', 'evp': 'event', 'kp': 'pos', 'img': 'pos'};
+const G = ['prod', 'touch', 'event', 'pos'];
+const open = this.state.open ?? { [gof[a] || 'prod']: true };
+const col = this.state.collapsed;
+const v = { expanded: !col, collapsed: col, w: col ? '72px' : '256px', toggleLabel: col ? '메뉴 펼치기' : '메뉴 접기',
+toggleAll: () => this.setState({ collapsed: !col }),
+openAll: () => this.setState({ open: Object.fromEntries(G.map(g => [g, true])) }),
+closeAll: () => this.setState({ open: {} }) };
+Object.keys(gof).forEach(k => { v['c_' + k] = k === a ? 'nv on' : 'nv'; });
+v.r_dash = a === 'dash' ? 'rl on' : 'rl';
+G.forEach(g => {
+const isOpen = !!open[g];
+v['o_' + g] = isOpen;
+v['g_' + g] = 'gh' + (isOpen ? ' open' : '') + (gof[a] === g ? ' cur' : '');
+v['t_' + g] = () => this.setState({ open: { ...open, [g]: !isOpen } });
+v['r_' + g] = gof[a] === g ? 'rl on' : 'rl';
+v['x_' + g] = () => this.setState({ collapsed: false, open: { ...open, [g]: true } });
+});
+return v;
+}
+}
+</script>
+</body>
+</html>

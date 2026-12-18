@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>매장별 상품상태 변경</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>x-dc{display:none}</style>
+<link rel="stylesheet" href="assets/ep3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A5C00}a:hover{color:#1C1C1B}
+</style>
+</helmet>
+<div class="app">
+<dc-import name="Sidebar" active="sps" hint-size="256px,100%"></dc-import>
+<div class="wrap">
+<dc-import name="Topbar" hint-size="100%,64px"></dc-import>
+<main class="main">
+<header class="ph">
+<div>
+<p class="crumb">기초정보 › 상품관리</p>
+<h1 class="h1">매장별 상품상태 변경</h1>
+<p class="sub">상품을 고른 뒤 매장마다 사용·품절 상태를 한 번에 바꿀 수 있어요.</p>
+</div>
+<div class="row"><button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg>엑셀</button><button class="btn p"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 4v5h7V4M8 20v-6h8v6"></path></svg>저장</button></div>
+</header>
+<section class="stats"><div class="st"><div class="ib" style="background: #FDD000; color: #1C1C1B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6"></path></svg></div><div style="min-width: 0"><div class="l">전체 매장</div><div class="v">113곳</div></div></div><div class="st"><div class="ib" style="background: #FFF1DE; color: #9A5300"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 11v5M12 8h.01"></path></svg></div><div style="min-width: 0"><div class="l">오늘 품절 매장</div><div class="v">7곳</div></div></div><div class="st"><div class="ib" style="background: #E6F0FF; color: #1D55C4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg></div><div style="min-width: 0"><div class="l">변경 대기</div><div class="v">2건</div></div></div></section>
+<section class="card" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 16px">
+<label class="search" style="flex: 1 1 240px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="inp" placeholder="상품명 또는 코드" aria-label="상품 검색"></label>
+<select class="sel" aria-label="대분류"><option>대분류 전체</option></select>
+<select class="sel" aria-label="상품구분"><option>상품구분 전체</option></select>
+<select class="sel" aria-label="과세구분"><option>과세구분 전체</option></select>
+<select class="sel" aria-label="가맹형태"><option>가맹형태 전체</option></select>
+<button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6"></path></svg>매장 선택</button>
+</section>
+<section class="split">
+<div class="card side" style="display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<div class="between"><h2 class="h2">상품</h2><span class="muted">1개 선택</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><button class="li on"><input type="checkbox" aria-label="dddd 선택" checked><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500">dddd</span><span class="muted">0000</span></div><span class="cnt">5,000원</span></button><button class="li"><input type="checkbox" aria-label="가마가츠 아와세차 선택"><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500">가마가츠 아와세차</span><span class="muted">000001</span></div><span class="cnt">0원</span></button><button class="li"><input type="checkbox" aria-label="일반샌드위치 선택"><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500">일반샌드위치</span><span class="muted">000002</span></div><span class="cnt">5,000원</span></button><button class="li"><input type="checkbox" aria-label="고기 선택"><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500">고기</span><span class="muted">000003</span></div><span class="cnt">12,000원</span></button><button class="li"><input type="checkbox" aria-label="컵밥 선택"><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500">컵밥</span><span class="muted">000004</span></div><span class="cnt">500원</span></button><button class="li"><input type="checkbox" aria-label="어린이 런치 선택"><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500">어린이 런치</span><span class="muted">000007</span></div><span class="cnt">6,000원</span></button><button class="li"><input type="checkbox" aria-label="양푼잼배운동갈비찜 선택"><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500">양푼잼배운동갈비찜</span><span class="muted">000008</span></div><span class="cnt">25,000원</span></button></div>
+</div>
+<div class="grow col" style="gap: 16px">
+<div class="card" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end">
+<div style="flex: 1 1 200px"><span class="muted">선택한 상품</span><h2 class="h2" style="font-size: 18px">dddd <span class="muted" style="font-weight: 400">0000</span></h2></div>
+<div class="fl"><label>바꿀 항목</label><div class="seg"><button class="on">사용 여부</button><button>품절 여부</button></div></div>
+<div class="fl"><label>바꿀 값</label><select class="sel"><option>미사용</option></select></div>
+<button class="btn d">선택 매장에 일괄 적용</button>
+</div>
+<div class="card flush">
+<div class="card-h"><h2 class="h2">매장별 상태 <span class="muted" style="font-weight: 400">113</span></h2><div class="row"><button class="btn sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V8M6 14l6-6 6 6M5 4h14"></path></svg>엑셀 업로드</button><a class="btn sm g" href="#">양식 받기</a></div></div>
+<div class="tw"><table class="t st" style="width: 100%"><thead><tr><th scope="col" style="width: 6%"><input type="checkbox" aria-label="전체 선택"></th><th scope="col" style="width: 14%">매장코드</th><th scope="col" style="width: 28%">매장명</th><th scope="col" style="width: 20%">사용</th><th scope="col" style="width: 14%">품절</th><th scope="col" style="width: 18%">최근 변경</th></tr></thead><tbody>
+<tr><td><input type="checkbox" aria-label="선택"></td><td><span class="muted">S001</span></td><td>강남역점</td><td><span class="row" style="gap: 8px; flex-wrap: nowrap"><div class="tg on"></div>사용</span></td><td><span class="chip ok dot">정상</span></td><td><span class="muted">12.17 15:20</span></td></tr>
+<tr><td><input type="checkbox" aria-label="선택"></td><td><span class="muted">S002</span></td><td>역삼점</td><td><span class="row" style="gap: 8px; flex-wrap: nowrap"><div class="tg on"></div>사용</span></td><td><span class="chip warn dot">품절</span></td><td><span class="muted">12.17 15:20</span></td></tr>
+<tr><td><input type="checkbox" aria-label="선택"></td><td><span class="muted">S003</span></td><td>선릉점</td><td><span class="row" style="gap: 8px; flex-wrap: nowrap"><div class="tg"></div><span class="muted">미사용</span></span></td><td><span class="chip ok dot">정상</span></td><td><span class="muted">12.17 15:20</span></td></tr>
+<tr><td><input type="checkbox" aria-label="선택"></td><td><span class="muted">S004</span></td><td>삼성점</td><td><span class="row" style="gap: 8px; flex-wrap: nowrap"><div class="tg on"></div>사용</span></td><td><span class="chip ok dot">정상</span></td><td><span class="muted">12.17 15:20</span></td></tr>
+<tr><td><input type="checkbox" aria-label="선택"></td><td><span class="muted">S005</span></td><td>판교점</td><td><span class="row" style="gap: 8px; flex-wrap: nowrap"><div class="tg on"></div>사용</span></td><td><span class="chip ok dot">정상</span></td><td><span class="muted">12.17 15:20</span></td></tr>
+<tr><td><input type="checkbox" aria-label="선택"></td><td><span class="muted">S006</span></td><td>분당서현점</td><td><span class="row" style="gap: 8px; flex-wrap: nowrap"><div class="tg on"></div>사용</span></td><td><span class="chip warn dot">품절</span></td><td><span class="muted">12.17 15:20</span></td></tr>
+<tr><td><input type="checkbox" aria-label="선택"></td><td><span class="muted">S007</span></td><td>천안점</td><td><span class="row" style="gap: 8px; flex-wrap: nowrap"><div class="tg"></div><span class="muted">미사용</span></span></td><td><span class="chip ok dot">정상</span></td><td><span class="muted">12.17 15:20</span></td></tr>
+<tr><td><input type="checkbox" aria-label="선택"></td><td><span class="muted">S008</span></td><td>하남미사점</td><td><span class="row" style="gap: 8px; flex-wrap: nowrap"><div class="tg on"></div>사용</span></td><td><span class="chip ok dot">정상</span></td><td><span class="muted">12.17 15:20</span></td></tr>
+</tbody></table></div>
+</div>
+<div class="note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 11v5M12 8h.01"></path></svg><span>엑셀 업로드나 일괄 적용 후에는 저장 버튼을 눌러야 매장에 반영돼요.</span></div>
+</div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

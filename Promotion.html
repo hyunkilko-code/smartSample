@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>프로모션관리</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>x-dc{display:none}</style>
+<link rel="stylesheet" href="assets/ep3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A5C00}a:hover{color:#1C1C1B}
+</style>
+</helmet>
+<div class="app">
+<dc-import name="Sidebar" active="promo" hint-size="256px,100%"></dc-import>
+<div class="wrap">
+<dc-import name="Topbar" hint-size="100%,64px"></dc-import>
+<main class="main">
+<header class="ph">
+<div>
+<p class="crumb">기초정보 › 이벤트프로모션</p>
+<h1 class="h1">프로모션관리</h1>
+<p class="sub">조건과 혜택을 문장처럼 설정하면 POS에서 자동으로 적용돼요.</p>
+</div>
+<div class="row"><button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V4H4v12h4"></path></svg>프로모션 복사</button><button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg>엑셀</button><button class="btn p"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>새 프로모션</button></div>
+</header>
+<section class="stats"><div class="st"><div class="ib" style="background: #FDD000; color: #1C1C1B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"></rect><path d="M3 9h18v-3H3zM12 6v14M12 6C10 2 6 3 8 6M12 6c2-4 6-3 4 0"></path></svg></div><div style="min-width: 0"><div class="l">진행 중</div><div class="v">2건</div></div></div><div class="st"><div class="ib" style="background: #E6F0FF; color: #1D55C4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></div><div style="min-width: 0"><div class="l">예정</div><div class="v">1건</div></div></div><div class="st"><div class="ib" style="background: #FDECEC; color: #B42830"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l3 12 5-10 5 10 3-12M3 11h18"></path></svg></div><div style="min-width: 0"><div class="l">이번 달 할인 금액</div><div class="v">1,284,500원</div></div></div><div class="st"><div class="ib" style="background: #E3F6EC; color: #11733F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></div><div style="min-width: 0"><div class="l">적용 영수증</div><div class="v">3,412건</div></div></div></section>
+<section class="split">
+<div class="card side" style="display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<div class="row" style="flex-wrap: nowrap"><input class="inp" style="flex: 1; width: 0" value="2026-11-18" aria-label="시작일"><span class="muted">~</span><input class="inp" style="flex: 1; width: 0" value="2026-12-18" aria-label="종료일"></div>
+<div class="seg"><button class="on">전체</button><button>진행 중</button><button>예정</button><button>종료</button></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><button class="li on" style="flex-direction: column; align-items: stretch; gap: 6px; padding: 14px"><span class="between"><b>연말 2+1 음료 프로모션</b><span class="chip ok dot">진행 중</span></span><span class="muted">P2612A · 2026.12.01 ~ 12.31</span><span class="muted">조건 2개 → 혜택 1개</span></button><button class="li" style="flex-direction: column; align-items: stretch; gap: 6px; padding: 14px"><span class="between"><b>크리스마스 세트 10% 할인</b><span class="chip blue dot">예정</span></span><span class="muted">P2612B · 2026.12.20 ~ 12.25</span><span class="muted">10% 할인</span></button><button class="li" style="flex-direction: column; align-items: stretch; gap: 6px; padding: 14px"><span class="between"><b>블랙프라이데이 5,000원 할인</b><span class="chip  dot">종료</span></span><span class="muted">P2611C · 2026.11.24 ~ 11.30</span><span class="muted">최소 30,000원</span></button><button class="li" style="flex-direction: column; align-items: stretch; gap: 6px; padding: 14px"><span class="between"><b>평일 런치 쿠폰</b><span class="chip ok dot">진행 중</span></span><span class="muted">P2610D · 2026.10.01 ~ 12.31</span><span class="muted">쿠폰 발행</span></button></div>
+</div>
+<div class="grow col" style="gap: 16px">
+<div class="card" style="display: flex; flex-direction: column; gap: 16px">
+<div class="between"><div><span class="muted">P2612A</span><h2 class="h2" style="font-size: 18px">연말 2+1 음료 프로모션</h2></div><div class="row"><span class="muted">사용</span><div class="tg on"></div></div></div>
+<div class="fg">
+<div class="fl"><label>프로모션명</label><input class="inp" value="연말 2+1 음료 프로모션"></div>
+<div class="fl"><label>기간</label><div class="row" style="flex-wrap: nowrap"><input class="inp" style="flex: 1; width: 0" value="2026-12-01"><span class="muted">~</span><input class="inp" style="flex: 1; width: 0" value="2026-12-31"></div></div>
+<div class="fl"><label>혜택 종류</label><select class="sel"><option>상품 증정</option></select></div>
+<div class="fl"><label>적용 시간</label><div class="row" style="flex-wrap: nowrap"><input class="inp" style="flex: 1; width: 0" value="11:00"><span class="muted">~</span><input class="inp" style="flex: 1; width: 0" value="21:00"></div></div>
+</div>
+<div class="fl"><label>적용 요일</label><div class="dd"><span class="on">월</span><span class="on">화</span><span class="on">수</span><span class="on">목</span><span class="on">금</span><span>토</span><span>일</span></div></div>
+</div>
+<div class="card" style="display: flex; flex-direction: column; gap: 14px"><h2 class="h2">조건과 혜택</h2><div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">
+<div style="flex: 1 1 220px; border-radius: 14px; background: #F5F6F8; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<span class="chip" style="align-self: flex-start">조건</span>
+<b style="font-size: 15px">아래 상품을 2개 이상 구매하면</b>
+<div class="row"><span class="chip blue">ICE 카푸치노</span><span class="chip blue">아메리카노</span><span class="chip blue">카페라떼</span></div>
+<div class="muted">최소 구매금액 없음 · 1회 최대 3번 적용</div>
+</div>
+<div style="display: flex; align-items: center; justify-content: center; color: #8B95A1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+<div style="flex: 1 1 220px; border-radius: 14px; background: #FFF3F3; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<span class="chip red" style="align-self: flex-start">혜택</span>
+<b style="font-size: 15px">혜택 상품 1개 무료</b>
+<div class="row"><span class="chip red">아메리카노</span></div>
+<div class="muted">가장 낮은 금액 상품에 적용</div>
+</div></div>
+<div class="fg" style="grid-template-columns: repeat(auto-fill, minmax(170px, 1fr))">
+<div class="fl"><label>포인트 적립</label><select class="sel"><option>적립 가능</option></select></div>
+<div class="fl"><label>키오스크 사용</label><select class="sel"><option>사용</option></select></div>
+<div class="fl"><label>쿠폰 발행</label><select class="sel"><option>발행 안 함</option></select></div>
+<div class="fl"><label>최대 혜택 적용 횟수</label><input class="inp" value="3"></div>
+</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div class="card" style="flex: 3 1 380px; display: flex; flex-direction: column; gap: 12px">
+<div class="tabs"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<div class="between"><span class="muted">{{tabLabel}} 3개</span><div class="row"><button class="btn sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V8M6 14l6-6 6 6M5 4h14"></path></svg>엑셀 업로드</button><button class="btn sm d"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>상품 추가</button></div></div>
+<div class="tw"><table class="t tp" style="width: 100%"><thead><tr><th scope="col" style="width: 22%">상품코드</th><th scope="col" style="width: 50%">상품명</th><th scope="col" style="width: 16%" class="num">수량</th><th scope="col" style="width: 12%"></th></tr></thead><tbody>
+<tr><td><span class="muted">000028</span></td><td>ICE 카푸치노</td><td class="num">1</td><td><button class="btn sm ic g" aria-label="삭제"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button></td></tr>
+<tr><td><span class="muted">000031</span></td><td>아메리카노</td><td class="num">1</td><td><button class="btn sm ic g" aria-label="삭제"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button></td></tr>
+<tr><td><span class="muted">000032</span></td><td>카페라떼</td><td class="num">1</td><td><button class="btn sm ic g" aria-label="삭제"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button></td></tr>
+</tbody></table></div>
+</div>
+<div class="card" style="flex: 2 1 260px; display: flex; flex-direction: column; gap: 12px">
+<div class="between"><h2 class="h2">대상 매장</h2><button class="btn sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V8M6 14l6-6 6 6M5 4h14"></path></svg>엑셀</button></div>
+<div class="seg"><button class="on">전체 매장</button><button>특정 매장</button></div>
+<div class="empty" style="border: 1px dashed #DDE1E6; border-radius: 12px">전체 매장 113곳에 적용돼요.</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+state = { tab: 0 };
+renderVals() {
+const L = ['조건 상품','혜택 상품','제외 상품','영수증 문구','등급 할인'];
+const t = this.state.tab;
+return { tabs: L.map((l,i) => ({ label: l, cls: i === t ? 'on' : '', pick: () => this.setState({ tab: i }) })), tabLabel: L[t] };
+}
+}
+</script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

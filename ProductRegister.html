@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>상품등록</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>x-dc{display:none}</style>
+<link rel="stylesheet" href="assets/ep3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A5C00}a:hover{color:#1C1C1B}
+</style>
+</helmet>
+<div class="app">
+<dc-import name="Sidebar" active="pr" hint-size="256px,100%"></dc-import>
+<div class="wrap">
+<dc-import name="Topbar" hint-size="100%,64px"></dc-import>
+<main class="main">
+<header class="ph">
+<div>
+<p class="crumb">기초정보 › 상품관리</p>
+<h1 class="h1">상품등록</h1>
+<p class="sub">전체 상품 1,284개 · 사용 중 1,201개</p>
+</div>
+<div class="row"><button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M9 9l6 6M15 9l-6 6"></path></svg>대용량 엑셀</button><button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg>엑셀 다운로드</button><button class="btn p"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>상품 추가</button></div>
+</header>
+<section class="stats"><div class="st"><div class="ib" style="background: #FDD000; color: #1C1C1B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v8"></path></svg></div><div style="min-width: 0"><div class="l">전체 상품</div><div class="v">1,284개</div></div></div><div class="st"><div class="ib" style="background: #E3F6EC; color: #11733F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div><div style="min-width: 0"><div class="l">판매 중</div><div class="v">1,201개</div></div></div><div class="st"><div class="ib" style="background: #FFF1DE; color: #9A5300"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 11v5M12 8h.01"></path></svg></div><div style="min-width: 0"><div class="l">품절</div><div class="v">12개</div></div></div><div class="st"><div class="ib" style="background: #EEF0F3; color: #4E5968"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"></rect><circle cx="16" cy="12" r="3"></circle></svg></div><div style="min-width: 0"><div class="l">미사용</div><div class="v">83개</div></div></div><div class="st"><div class="ib" style="background: #E6F0FF; color: #1D55C4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></div><div style="min-width: 0"><div class="l">이번 달 신규</div><div class="v">24개</div></div></div></section>
+<section class="card" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 16px">
+<label class="search" style="flex: 1 1 260px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="inp" placeholder="상품명, 상품코드, 바코드로 검색" aria-label="상품 검색"></label>
+<select class="sel" aria-label="대분류"><option>대분류 전체</option></select>
+<select class="sel" aria-label="중분류"><option>중분류 전체</option></select>
+<select class="sel" aria-label="소분류"><option>소분류 전체</option></select>
+<select class="sel" aria-label="상품구분"><option>상품구분 전체</option></select>
+<div class="seg"><button class="on">전체</button><button>사용</button><button>미사용</button></div>
+<button class="btn g"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 8v6l-4-2v-4z"></path></svg>상세 필터</button>
+</section>
+<section class="split">
+<div class="card flush grow">
+<div class="card-h"><span class="muted">검색 결과 <b style="color: #191F28">10</b>건 · 1개 선택</span><div class="row"><button class="btn sm">다국어 일괄등록</button><button class="btn sm g"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg>삭제</button></div></div>
+<div class="tw"><table class="t pt" style="width: 100%"><thead><tr><th scope="col" style="width: 5%"><input type="checkbox" aria-label="전체 선택"></th><th scope="col" style="width: 10%">코드</th><th scope="col" style="width: 41%">상품명 / 분류</th><th scope="col" style="width: 12%" class="num">판매가</th><th scope="col" style="width: 10%" class="num">원가</th><th scope="col" style="width: 11%">구분</th><th scope="col" style="width: 11%">상태</th></tr></thead><tbody>
+<tr class="sel"><td><input type="checkbox" aria-label="가마가츠 아와세차 오더그룹 선택"></td><td><span class="muted">000001</span></td><td><div style="display: flex; flex-direction: column"><b style="font-weight: 500">가마가츠 아와세차 오더그룹</b><span class="muted">오더그룹 › 외식 › 햄버거</span></div></td><td class="num">0</td><td class="num">500</td><td><span class="chip">완제품</span></td><td><span class="chip ok dot">사용</span></td></tr>
+<tr><td><input type="checkbox" aria-label="일반샌드위치(完製品)12345 선택"></td><td><span class="muted">000002</span></td><td><div style="display: flex; flex-direction: column"><b style="font-weight: 500">일반샌드위치(完製品)12345</b><span class="muted">배달2022대 › 배달2022중</span></div></td><td class="num">5,000</td><td class="num">600</td><td><span class="chip">완제품</span></td><td><span class="chip ok dot">사용</span></td></tr>
+<tr><td><input type="checkbox" aria-label="고기 선택"></td><td><span class="muted">000003</span></td><td><div style="display: flex; flex-direction: column"><b style="font-weight: 500">고기</b><span class="muted">주문상품1 › 완제품1 › 파티스리</span></div></td><td class="num">12,000</td><td class="num">100</td><td><span class="chip">완제품</span></td><td><span class="chip ok dot">사용</span></td></tr>
+<tr><td><input type="checkbox" aria-label="컵밥 선택"></td><td><span class="muted">000004</span></td><td><div style="display: flex; flex-direction: column"><b style="font-weight: 500">컵밥</b><span class="muted">주문상품1 › 완제품1 › 샌드위치</span></div></td><td class="num">500</td><td class="num">500</td><td><span class="chip">완제품</span></td><td><span class="chip ok dot">사용</span></td></tr>
+<tr><td><input type="checkbox" aria-label="돼지고추장바베큐 선택"></td><td><span class="muted">000005</span></td><td><div style="display: flex; flex-direction: column"><b style="font-weight: 500">돼지고추장바베큐</b><span class="muted">주문상품1 › 완제품1</span></div></td><td class="num">1,000</td><td class="num">0</td><td><span class="chip">완제품</span></td><td><span class="chip dot">미사용</span></td></tr>
+<tr><td><input type="checkbox" aria-label="어린이 런치 선택"></td><td><span class="muted">000007</span></td><td><div style="display: flex; flex-direction: column"><b style="font-weight: 500">어린이 런치</b><span class="muted">커피 › 원두 › ICE커피</span></div></td><td class="num">6,000</td><td class="num">100</td><td><span class="chip">완제품</span></td><td><span class="chip ok dot">사용</span></td></tr>
+<tr><td><input type="checkbox" aria-label="양푼잼배운동갈비찜(A) 선택"></td><td><span class="muted">000008</span></td><td><div style="display: flex; flex-direction: column"><b style="font-weight: 500">양푼잼배운동갈비찜(A)</b><span class="muted">주문상품1 › 완제품1 › 파티스리</span></div></td><td class="num">25,000</td><td class="num">1,650</td><td><span class="chip">완제품</span></td><td><span class="chip ok dot">사용</span></td></tr>
+<tr><td><input type="checkbox" aria-label="런치 스페셜 선택"></td><td><span class="muted">000010</span></td><td><div style="display: flex; flex-direction: column"><b style="font-weight: 500">런치 스페셜</b><span class="muted">주문상품1 › 완제품1 › 샌드위치</span></div></td><td class="num">1,000</td><td class="num">100</td><td><span class="chip">완제품</span></td><td><span class="chip ok dot">사용</span></td></tr>
+<tr><td><input type="checkbox" aria-label="디너 스페셜1 선택"></td><td><span class="muted">000011</span></td><td><div style="display: flex; flex-direction: column"><b style="font-weight: 500">디너 스페셜1</b><span class="muted">주문상품1 › 완제품1 › 샌드위치</span></div></td><td class="num">50,000</td><td class="num">4,100</td><td><span class="chip">완제품</span></td><td><span class="chip warn dot">품절</span></td></tr>
+<tr><td><input type="checkbox" aria-label="비정가상품 - 와인 선택"></td><td><span class="muted">000012</span></td><td><div style="display: flex; flex-direction: column"><b style="font-weight: 500">비정가상품 - 와인</b><span class="muted">주문상품1 › 완제품1 › 샌드위치</span></div></td><td class="num">5,000</td><td class="num">100</td><td><span class="chip">비정가</span></td><td><span class="chip ok dot">사용</span></td></tr>
+</tbody></table></div>
+</div>
+<aside class="card" style="flex: 1 1 380px; max-width: 460px; display: flex; flex-direction: column; gap: 16px">
+<div class="between"><div><span class="muted">000001</span><h2 class="h2">가마가츠 아와세차 오더그룹</h2></div><button class="btn sm ic g" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="tabs">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+</div>
+<sc-if value="{{isBasic}}" hint-placeholder-val="{{true}}"><div class="col" style="gap: 16px">
+<div class="fl"><label>상품명</label><input class="inp" value="가마가츠 아와세차 오더그룹" placeholder=""></div>
+<div class="fl"><label>영문 상품명</label><input class="inp" value="DDDD" placeholder=""></div>
+<div class="fg" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px"><div class="fl"><label>대분류</label><select class="sel"><option>오더그룹</option></select></div><div class="fl"><label>중분류</label><select class="sel"><option>외식</option></select></div><div class="fl"><label>소분류</label><select class="sel"><option>햄버거</option></select></div></div>
+<div class="fg" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><div class="fl"><label>상품구분</label><select class="sel"><option>완제품</option></select></div><div class="fl"><label>단축 상품명</label><input class="inp" value="" placeholder="POS 표시용 짧은 이름"></div></div>
+<div class="fl"><label>사용 여부</label><div class="seg"><button class="on">사용</button><button class="">미사용</button></div></div>
+<div class="fl"><label>통제 구분</label><div class="seg"><button class="">본부</button><button class="on">매장</button></div></div>
+</div></sc-if>
+<sc-if value="{{isPrice}}" hint-placeholder-val="{{false}}"><div class="col" style="gap: 16px">
+<div class="fg" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px"><div class="fl"><label>판매가</label><input class="inp" value="0" placeholder=""></div><div class="fl"><label>원가</label><input class="inp" value="500" placeholder=""></div><div class="fl"><label>공급가</label><input class="inp" value="0" placeholder=""></div></div>
+<div class="fl"><label>가격 구분</label><select class="sel"><option>비정가상품</option></select></div>
+<div class="fl"><label>과세 구분</label><div class="seg"><button class="on">과세</button><button class="">면세</button></div></div>
+<div class="fl"><label>부가세</label><div class="seg"><button class="">부가세 포함</button><button class="on">부가세 별도</button></div></div>
+<div class="fl"><label>봉사료</label><div class="seg"><button class="on">미적용</button><button class="">적용</button></div></div>
+<div class="fg" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><div class="fl"><label>환경보증금</label><select class="sel"><option>보증금</option></select></div><div class="fl"><label>상품 적용 구분</label><select class="sel"><option>입장상품</option></select></div></div>
+</div></sc-if>
+<sc-if value="{{isStock}}" hint-placeholder-val="{{false}}"><div class="col" style="gap: 16px">
+<div class="fl"><label>재고 관리</label><div class="seg"><button class="on">관리함</button><button class="">관리 안 함</button></div></div>
+<div class="fg" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><div class="fl"><label>적정 재고</label><input class="inp" value="1" placeholder=""></div><div class="fl"><label>발주 제한 수량</label><input class="inp" value="0" placeholder=""></div><div class="fl"><label>발주 단위</label><input class="inp" value="1 Box" placeholder=""></div><div class="fl"><label>반품 단위</label><input class="inp" value="1 Box" placeholder=""></div><div class="fl"><label>재고 단위</label><input class="inp" value="100 EA" placeholder=""></div><div class="fl"><label>상품 규격</label><input class="inp" value="1000 EA / Box" placeholder=""></div></div>
+<div class="fl"><label>발주</label><div class="seg"><button class="on">발주 가능</button><button class="">발주 불가</button></div></div>
+<div class="fl"><label>반품</label><div class="seg"><button class="on">반품 가능</button><button class="">반품 불가</button></div></div>
+</div></sc-if>
+<sc-if value="{{isSale}}" hint-placeholder-val="{{false}}"><div class="col" style="gap: 16px">
+<div class="fg" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><div class="fl"><label>품절 여부</label><select class="sel"><option>정상</option></select></div><div class="fl"><label>품절 품목</label><select class="sel"><option>품절불가</option></select></div></div>
+<div class="fl"><label>판매 시간</label><div class="row"><input class="inp" style="width: 90px" value="00:00"><span class="muted">~</span><input class="inp" style="width: 90px" value="23:00"></div></div>
+<div class="fl"><label>판매 요일</label><div class="dd"><span>월</span><span>화</span><span>수</span><span>목</span><span class="on">금</span><span class="on">토</span><span>일</span></div></div>
+<div class="fg" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><div class="fl"><label>주방 프린터 자동 출력</label><select class="sel"><option>사용</option></select></div><div class="fl"><label>배달 여부</label><select class="sel"><option>사용</option></select></div><div class="fl"><label>포장 여부</label><select class="sel"><option>사용</option></select></div><div class="fl"><label>KIOSK 부가메뉴</label><select class="sel"><option>포스 &amp; 동일</option></select></div></div>
+</div></sc-if>
+<sc-if value="{{isExtra}}" hint-placeholder-val="{{false}}"><div class="col" style="gap: 16px">
+<div class="fl"><label>상품 이미지</label><div class="drop">이미지를 끌어다 놓거나 <a href="#">파일 선택</a><br><span class="muted">1024KB 이하 · JPG, PNG</span></div></div>
+<div class="fl"><label>상품 설명</label><textarea class="inp" rows="3">도토리와 클리브를 먹고 자란 스페인 돼지로 만든 하몽 샌드위치</textarea></div>
+<div class="fg" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><div class="fl"><label>바코드</label><input class="inp" value="dfdfdfd" placeholder=""></div><div class="fl"><label>원산지</label><select class="sel"><option>국산</option></select></div><div class="fl"><label>ERP 상품코드</label><input class="inp" value="abcde1111" placeholder=""></div><div class="fl"><label>카테고리</label><input class="inp" value="123456" placeholder=""></div></div>
+<div class="fl"><label>알림 메시지</label><input class="inp" value="" placeholder="주문 시 POS에 표시할 문구"></div>
+</div></sc-if>
+<div class="row" style="justify-content: flex-end; border-top: 1px solid #EEF0F3; padding-top: 14px"><button class="btn">취소</button><button class="btn p"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 4v5h7V4M8 20v-6h8v6"></path></svg>저장</button></div>
+</aside>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+state = { tab: 'basic' };
+renderVals() {
+const t = this.state.tab;
+const L = [['basic','기본정보'],['price','가격·세금'],['stock','재고·발주'],['sale','판매설정'],['extra','부가정보']];
+return { tabs: L.map(([k,l]) => ({ label: l, cls: k === t ? 'on' : '', pick: () => this.setState({ tab: k }) })),
+isBasic: t === 'basic', isPrice: t === 'price', isStock: t === 'stock', isSale: t === 'sale', isExtra: t === 'extra' };
+}
+}
+</script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

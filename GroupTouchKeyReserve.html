@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>그룹 터치키상품 예약변경</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>x-dc{display:none}</style>
+<link rel="stylesheet" href="assets/ep3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A5C00}a:hover{color:#1C1C1B}
+</style>
+</helmet>
+<div class="app">
+<dc-import name="Sidebar" active="gtkr" hint-size="256px,100%"></dc-import>
+<div class="wrap">
+<dc-import name="Topbar" hint-size="100%,64px"></dc-import>
+<main class="main">
+<header class="ph">
+<div>
+<p class="crumb">기초정보 › 터치키관리</p>
+<h1 class="h1">그룹 터치키상품 예약변경</h1>
+<p class="sub">적용일을 정해 두면 그날 영업 시작 시 POS 터치키가 자동으로 바뀌어요.</p>
+</div>
+<div class="row"><div class="seg"><button class="on">POS</button><button>KIOSK</button></div><button class="btn p"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 4v5h7V4M8 20v-6h8v6"></path></svg>예약 저장</button></div>
+</header>
+<section class="stats"><div class="st"><div class="ib" style="background: #FDD000; color: #1C1C1B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg></div><div style="min-width: 0"><div class="l">적용 대기</div><div class="v">3건</div></div></div><div class="st"><div class="ib" style="background: #E6F0FF; color: #1D55C4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></div><div style="min-width: 0"><div class="l">이번 주 적용</div><div class="v">4건</div></div></div><div class="st"><div class="ib" style="background: #E3F6EC; color: #11733F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div><div style="min-width: 0"><div class="l">적용 완료</div><div class="v">21건</div></div></div></section>
+<section class="card" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; padding: 16px">
+<div class="fl"><label>그룹</label><select class="sel"><option>TEST (001)</option></select></div>
+<div class="fl"><label>변경 예정일 조회</label><div class="row" style="flex-wrap: nowrap"><input class="inp" style="width: 130px" value="2026-12-18"><span class="muted">~</span><input class="inp" style="width: 130px" value="2026-12-31"></div></div>
+<div class="seg"><button>전일</button><button class="on">당일</button><button>1주일</button><button>1개월</button></div>
+<label class="row muted" style="gap: 6px; height: 38px"><input type="checkbox" checked>본부 데이터 포함</label>
+</section>
+<div class="tabs"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<sc-if value="{{isReg}}" hint-placeholder-val="{{true}}">
+<section class="split">
+<div class="card side" style="max-width: 300px; flex-basis: 240px; display: flex; flex-direction: column; gap: 10px; padding: 16px"><h2 class="h2">그룹</h2><div style="display: flex; flex-direction: column; gap: 2px"><button class="li on"><span class="muted" style="width: 28px">001</span><span style="font-weight: 700">TEST</span><span class="cnt">매장 4</span></button><button class="li"><span class="muted" style="width: 28px">002</span><span style="font-weight: 500">2</span><span class="cnt">매장 5</span></button><button class="li"><span class="muted" style="width: 28px">003</span><span style="font-weight: 500">3</span><span class="cnt">매장 1</span></button><button class="li"><span class="muted" style="width: 28px">004</span><span style="font-weight: 500">4</span><span class="cnt">매장 1</span></button><button class="li"><span class="muted" style="width: 28px">005</span><span style="font-weight: 500">5</span><span class="cnt">매장 3</span></button><button class="li"><span class="muted" style="width: 28px">006</span><span style="font-weight: 500">6</span><span class="cnt">매장 0</span></button><button class="li"><span class="muted" style="width: 28px">007</span><span style="font-weight: 500">7</span><span class="cnt">매장 0</span></button><button class="li"><span class="muted" style="width: 28px">012</span><span style="font-weight: 500">12</span><span class="cnt">매장 2</span></button><button class="li"><span class="muted" style="width: 28px">014</span><span style="font-weight: 500">14</span><span class="cnt">매장 0</span></button></div></div>
+<div class="grow col" style="gap: 16px">
+<div class="card" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #FFF6CC; color: #1C1C1B; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></div>
+<div style="flex: 1 1 200px"><span class="muted">변경 적용일</span><div class="row"><input class="inp" style="width: 150px; font-weight: 700" value="2026-12-20"><span class="chip blue">2일 후 적용</span></div></div>
+<div class="row"><button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg>엑셀 다운로드</button><button class="btn">일괄 변경</button></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div class="card" style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px"><div class="between"><h2 class="h2">적용 후 미리보기</h2><span class="muted">빨간 테두리 = 바뀌는 키</span></div><div style="background: #F5F6F8; border-radius: 12px; padding: 12px"><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><div style="aspect-ratio: 4 / 3; border-radius: 10px; background: #DCEBFF; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; "><span style="font-size: 13px; font-weight: 500; color: #191F28; line-height: 1.3">비정가부가세포함</span><span style="font-size: 12px; color: #4E5968">50,000</span></div><div style="aspect-ratio: 4 / 3; border-radius: 10px; background: #FFE0E6; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 0 0 2px #E5484D;"><span style="font-size: 13px; font-weight: 500; color: #191F28; line-height: 1.3">쿨치즈앤위치</span><span style="font-size: 12px; color: #4E5968">1,900</span></div><div style="aspect-ratio: 4 / 3; border-radius: 10px; background: #DCEBFF; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; "><span style="font-size: 13px; font-weight: 500; color: #191F28; line-height: 1.3">바코드테스트11</span><span style="font-size: 12px; color: #4E5968">0</span></div><div style="aspect-ratio: 4 / 3; border-radius: 10px; background: #ECE3FF; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 0 0 2px #E5484D;"><span style="font-size: 13px; font-weight: 500; color: #191F28; line-height: 1.3">ICE 카푸치노</span><span style="font-size: 12px; color: #4E5968">1,004</span></div><div style="aspect-ratio: 4 / 3; border-radius: 10px; border: 1.5px dashed #D1D6DB; display: flex; align-items: center; justify-content: center; color: #B0B8C1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></div><div style="aspect-ratio: 4 / 3; border-radius: 10px; border: 1.5px dashed #D1D6DB; display: flex; align-items: center; justify-content: center; color: #B0B8C1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></div><div style="aspect-ratio: 4 / 3; border-radius: 10px; border: 1.5px dashed #D1D6DB; display: flex; align-items: center; justify-content: center; color: #B0B8C1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></div><div style="aspect-ratio: 4 / 3; border-radius: 10px; border: 1.5px dashed #D1D6DB; display: flex; align-items: center; justify-content: center; color: #B0B8C1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></div></div></div></div>
+<div class="card flush" style="flex: 2 1 420px"><div class="card-h"><h2 class="h2">변경 내용 <span class="muted" style="font-weight: 400">2건</span></h2><button class="btn sm d"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>상품 추가</button></div><div class="tw"><table class="t ch" style="width: 100%"><thead><tr><th scope="col" style="width: 12%">코드</th><th scope="col" style="width: 26%">현재 상품</th><th scope="col" style="width: 12%" class="num">판매가</th><th scope="col" style="width: 10%">변경</th><th scope="col" style="width: 32%">변경 후 상품</th><th scope="col" style="width: 8%"></th></tr></thead><tbody>
+<tr><td><span class="muted">000140</span></td><td>비정가부가세포함</td><td class="num">50,000</td><td><span class="chip">유지</span></td><td><span class="muted">—</span></td><td><button class="btn sm ic g" aria-label="행 삭제"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button></td></tr>
+<tr><td><span class="muted">000153</span></td><td>수주</td><td class="num">0</td><td><span class="chip blue">교체</span></td><td>000021 쿨치즈앤위치</td><td><button class="btn sm ic g" aria-label="행 삭제"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button></td></tr>
+<tr><td><span class="muted">000154</span></td><td>바코드테스트11</td><td class="num">0</td><td><span class="chip">유지</span></td><td><span class="muted">—</span></td><td><button class="btn sm ic g" aria-label="행 삭제"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button></td></tr>
+<tr><td><span class="muted">—</span></td><td>신규 추가</td><td class="num">—</td><td><span class="chip ok">추가</span></td><td>000028 ICE 카푸치노</td><td><button class="btn sm ic g" aria-label="행 삭제"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button></td></tr>
+</tbody></table></div></div>
+</div>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{isHist}}" hint-placeholder-val="{{false}}">
+<section class="card flush"><div class="card-h"><h2 class="h2">예약 변경 내역</h2><div class="seg"><button class="on">전체</button><button>대기</button><button>적용 완료</button></div></div><div class="tw"><table class="t ht" style="width: 100%"><thead><tr><th scope="col" style="width: 12%">적용일</th><th scope="col" style="width: 12%">매장</th><th scope="col" style="width: 10%">분류</th><th scope="col" style="width: 24%">상품</th><th scope="col" style="width: 20%">변경 내용</th><th scope="col" style="width: 12%">상태</th><th scope="col" style="width: 10%">등록자</th></tr></thead><tbody>
+<tr><td>2026-12-20</td><td>강남역점</td><td>11</td><td>000140 비정가부가세포함</td><td>위치 변경</td><td><span class="chip warn dot">대기</span></td><td><span class="muted">demoho</span></td></tr>
+<tr><td>2026-12-20</td><td>강남역점</td><td>11</td><td>000153 수주</td><td>교체 → 000021 쿨치즈앤위치</td><td><span class="chip warn dot">대기</span></td><td><span class="muted">demoho</span></td></tr>
+<tr><td>2026-12-15</td><td>역삼점</td><td>차례메뉴</td><td>000008 양푼잼배운동갈비찜</td><td>신규 등록</td><td><span class="chip ok dot">적용 완료</span></td><td><span class="muted">demoho</span></td></tr>
+<tr><td>2026-12-10</td><td>전체</td><td>21</td><td>000003 고기</td><td>삭제</td><td><span class="chip ok dot">적용 완료</span></td><td><span class="muted">admin</span></td></tr>
+</tbody></table></div></section>
+</sc-if>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+state = { tab: '0' };
+renderVals() {
+const t = this.state.tab;
+const L = [['0', '상품 예약 등록'], ['1', '상품 예약 내역'], ['2', '분류 예약 등록'], ['3', '분류 예약 내역']];
+return { tabs: L.map(([k,l]) => ({ label: l, cls: k === t ? 'on' : '', pick: () => this.setState({ tab: k }) })), isReg: t === '0' || t === '2', isHist: t === '1' || t === '3' };
+}
+}
+</script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

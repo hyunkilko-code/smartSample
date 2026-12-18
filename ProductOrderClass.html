@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>상품오더분류관리</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>x-dc{display:none}</style>
+<link rel="stylesheet" href="assets/ep3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A5C00}a:hover{color:#1C1C1B}
+</style>
+</helmet>
+<div class="app">
+<dc-import name="Sidebar" active="poc" hint-size="256px,100%"></dc-import>
+<div class="wrap">
+<dc-import name="Topbar" hint-size="100%,64px"></dc-import>
+<main class="main">
+<header class="ph">
+<div>
+<p class="crumb">기초정보 › 상품관리</p>
+<h1 class="h1">상품오더분류관리</h1>
+<p class="sub">상품을 고르고, 주문 시 함께 띄울 오더 분류(옵션 묶음)를 연결해요.</p>
+</div>
+<div class="row"><button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V4H4v12h4"></path></svg>매장 오더분류 복사</button><button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg>엑셀</button><button class="btn p"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 4v5h7V4M8 20v-6h8v6"></path></svg>저장</button></div>
+</header>
+<section class="stats"><div class="st"><div class="ib" style="background: #FDD000; color: #1C1C1B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"></path></svg></div><div style="min-width: 0"><div class="l">오더분류 연결 상품</div><div class="v">412개</div></div></div><div class="st"><div class="ib" style="background: #E6F0FF; color: #1D55C4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4h6v3H9zM9 12h6M9 16h4"></path></svg></div><div style="min-width: 0"><div class="l">오더분류</div><div class="v">13개</div></div></div><div class="st"><div class="ib" style="background: #FFF1DE; color: #9A5300"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 11v5M12 8h.01"></path></svg></div><div style="min-width: 0"><div class="l">미연결 상품</div><div class="v">872개</div></div></div></section>
+<section class="split">
+<div class="card side" style="max-width: 420px; flex-basis: 360px; display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<div class="between"><h2 class="h2">상품</h2><label class="row muted" style="gap: 6px"><input type="checkbox">터치키 등록 상품만</label></div>
+<label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="inp" placeholder="상품명 또는 코드" aria-label="상품 검색"></label>
+<div class="row"><select class="sel" style="flex: 1" aria-label="대분류"><option>대분류 전체</option></select><select class="sel" style="flex: 1" aria-label="사용구분"><option>사용 상품</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><button class="li on"><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 700">일반샌드위치(完製品)12345</span><span class="muted">000002 · 배달2022대 › 배달2022중 · 5,000원</span></div><span class="chip red" style="margin-left: auto">11개</span></button><button class="li"><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500">고기</span><span class="muted">000003 · 주문상품1 › 완제품1 · 12,000원</span></div><span class="chip" style="margin-left: auto">0개</span></button><button class="li"><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500">양푼잼배운동갈비찜(A)</span><span class="muted">000008 · 주문상품1 › 완제품1 · 25,000원</span></div><span class="chip" style="margin-left: auto">0개</span></button><button class="li"><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500">빵~!@#$%^&amp;*()</span><span class="muted">000009 · 주문상품1 › 완제품1 · 28,100원</span></div><span class="chip" style="margin-left: auto">0개</span></button><button class="li"><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500">런치 스페셜</span><span class="muted">000010 · 주문상품1 › 완제품1 · 1,000원</span></div><span class="chip" style="margin-left: auto">0개</span></button><button class="li"><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500">디너 스페셜1</span><span class="muted">000011 · 주문상품1 › 완제품1 · 50,000원</span></div><span class="chip" style="margin-left: auto">0개</span></button><button class="li"><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500">소인펀도</span><span class="muted">000018 · 판매상품2 › 매장 · 2,222원</span></div><span class="chip red" style="margin-left: auto">3개</span></button><button class="li"><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500">쿨치즈앤위치</span><span class="muted">000021 · 판매상품2 › 매장 · 1,900원</span></div><span class="chip red" style="margin-left: auto">1개</span></button><button class="li"><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500">ICE 카푸치노</span><span class="muted">000028 · 판매상품2 › 음료 · 1,004원</span></div><span class="chip red" style="margin-left: auto">7개</span></button></div>
+</div>
+<div class="grow col" style="gap: 16px">
+<div class="card" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<div><span class="muted">선택한 상품</span><h2 class="h2" style="font-size: 18px">일반샌드위치(完製品)12345</h2><span class="muted">000002 · 판매가 5,000원 · 연결된 오더분류 11개</span></div>
+<div class="row"><button class="btn">상세내역 등록</button><button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V4H4v12h4"></path></svg>오더분류 복사</button><button class="btn d"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>오더분류 연결</button></div>
+</div>
+<div class="between"><h3 class="h3">주문 화면에 표시되는 순서 · 끌어서 순서 변경</h3><button class="btn sm g">순번 정렬</button></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #E8EAEE; border-radius: 12px; background: #fff">
+<span class="hd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></svg></span><span style="width: 22px; color: #6B7684; font-size: 12px; font-variant-numeric: tabular-nums">01</span>
+<div style="flex: 1; min-width: 0"><b style="font-weight: 500">샷추가</b><div class="muted">분류코드 001 · 구성 상품 7개</div></div>
+<span class="muted" style="white-space: nowrap">demoho · 10.24</span>
+<button class="btn sm ic g" aria-label="샷추가 빼기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #E8EAEE; border-radius: 12px; background: #fff">
+<span class="hd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></svg></span><span style="width: 22px; color: #6B7684; font-size: 12px; font-variant-numeric: tabular-nums">02</span>
+<div style="flex: 1; min-width: 0"><b style="font-weight: 500">소스당111</b><div class="muted">분류코드 013 · 구성 상품 3개</div></div>
+<span class="muted" style="white-space: nowrap">demoho · 10.24</span>
+<button class="btn sm ic g" aria-label="소스당111 빼기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #E8EAEE; border-radius: 12px; background: #fff">
+<span class="hd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></svg></span><span style="width: 22px; color: #6B7684; font-size: 12px; font-variant-numeric: tabular-nums">03</span>
+<div style="flex: 1; min-width: 0"><b style="font-weight: 500">당도선택</b><div class="muted">분류코드 002 · 구성 상품 3개</div></div>
+<span class="muted" style="white-space: nowrap">demoho · 10.24</span>
+<button class="btn sm ic g" aria-label="당도선택 빼기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #E8EAEE; border-radius: 12px; background: #fff">
+<span class="hd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></svg></span><span style="width: 22px; color: #6B7684; font-size: 12px; font-variant-numeric: tabular-nums">04</span>
+<div style="flex: 1; min-width: 0"><b style="font-weight: 500">오더오더</b><div class="muted">분류코드 003 · 구성 상품 1개</div></div>
+<span class="muted" style="white-space: nowrap">demoho · 10.24</span>
+<button class="btn sm ic g" aria-label="오더오더 빼기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #E8EAEE; border-radius: 12px; background: #fff">
+<span class="hd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></svg></span><span style="width: 22px; color: #6B7684; font-size: 12px; font-variant-numeric: tabular-nums">05</span>
+<div style="flex: 1; min-width: 0"><b style="font-weight: 500">퀴즈노스사이즈</b><div class="muted">분류코드 004 · 구성 상품 3개</div></div>
+<span class="muted" style="white-space: nowrap">demoho · 10.24</span>
+<button class="btn sm ic g" aria-label="퀴즈노스사이즈 빼기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #E8EAEE; border-radius: 12px; background: #fff">
+<span class="hd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></svg></span><span style="width: 22px; color: #6B7684; font-size: 12px; font-variant-numeric: tabular-nums">06</span>
+<div style="flex: 1; min-width: 0"><b style="font-weight: 500">퀴즈노스빵(R)</b><div class="muted">분류코드 005 · 구성 상품 5개</div></div>
+<span class="muted" style="white-space: nowrap">demoho · 10.24</span>
+<button class="btn sm ic g" aria-label="퀴즈노스빵(R) 빼기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #E8EAEE; border-radius: 12px; background: #fff">
+<span class="hd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></svg></span><span style="width: 22px; color: #6B7684; font-size: 12px; font-variant-numeric: tabular-nums">07</span>
+<div style="flex: 1; min-width: 0"><b style="font-weight: 500">퀴즈노스빵(M)</b><div class="muted">분류코드 006 · 구성 상품 3개</div></div>
+<span class="muted" style="white-space: nowrap">demoho · 10.24</span>
+<button class="btn sm ic g" aria-label="퀴즈노스빵(M) 빼기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #E8EAEE; border-radius: 12px; background: #fff">
+<span class="hd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></svg></span><span style="width: 22px; color: #6B7684; font-size: 12px; font-variant-numeric: tabular-nums">08</span>
+<div style="flex: 1; min-width: 0"><b style="font-weight: 500">퀴즈노스빵(L)</b><div class="muted">분류코드 007 · 구성 상품 3개</div></div>
+<span class="muted" style="white-space: nowrap">demoho · 10.24</span>
+<button class="btn sm ic g" aria-label="퀴즈노스빵(L) 빼기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #E8EAEE; border-radius: 12px; background: #fff">
+<span class="hd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></svg></span><span style="width: 22px; color: #6B7684; font-size: 12px; font-variant-numeric: tabular-nums">09</span>
+<div style="flex: 1; min-width: 0"><b style="font-weight: 500">퀴즈노스추가옵션</b><div class="muted">분류코드 008 · 구성 상품 5개</div></div>
+<span class="muted" style="white-space: nowrap">demoho · 10.24</span>
+<button class="btn sm ic g" aria-label="퀴즈노스추가옵션 빼기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #E8EAEE; border-radius: 12px; background: #fff">
+<span class="hd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></svg></span><span style="width: 22px; color: #6B7684; font-size: 12px; font-variant-numeric: tabular-nums">10</span>
+<div style="flex: 1; min-width: 0"><b style="font-weight: 500">퀴즈노스서브메뉴</b><div class="muted">분류코드 009 · 구성 상품 2개</div></div>
+<span class="muted" style="white-space: nowrap">demoho · 10.24</span>
+<button class="btn sm ic g" aria-label="퀴즈노스서브메뉴 빼기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #E8EAEE; border-radius: 12px; background: #fff">
+<span class="hd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></svg></span><span style="width: 22px; color: #6B7684; font-size: 12px; font-variant-numeric: tabular-nums">11</span>
+<div style="flex: 1; min-width: 0"><b style="font-weight: 500">HOT/ICE</b><div class="muted">분류코드 010 · 구성 상품 2개</div></div>
+<span class="muted" style="white-space: nowrap">demoho · 10.24</span>
+<button class="btn sm ic g" aria-label="HOT/ICE 빼기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></div>
+</div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

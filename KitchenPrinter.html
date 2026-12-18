@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>주방프린터 관리</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>x-dc{display:none}</style>
+<link rel="stylesheet" href="assets/ep3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A5C00}a:hover{color:#1C1C1B}
+</style>
+</helmet>
+<div class="app">
+<dc-import name="Sidebar" active="kp" hint-size="256px,100%"></dc-import>
+<div class="wrap">
+<dc-import name="Topbar" hint-size="100%,64px"></dc-import>
+<main class="main">
+<header class="ph">
+<div>
+<p class="crumb">기초정보 › POS관리</p>
+<h1 class="h1">주방프린터 관리</h1>
+<p class="sub">매장의 주방 프린터를 등록하고, 상품이 어느 프린터로 출력될지 연결해요.</p>
+</div>
+<div class="row"><div class="seg"><button class="on">프린터</button><button>KDS</button></div><button class="btn p"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 4v5h7V4M8 20v-6h8v6"></path></svg>저장</button></div>
+</header>
+<section class="stats"><div class="st"><div class="ib" style="background: #FDD000; color: #1C1C1B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5v-7h14v7h-2M7 14h10v6H7z"></path></svg></div><div style="min-width: 0"><div class="l">프린터</div><div class="v">4대</div></div></div><div class="st"><div class="ib" style="background: #E3F6EC; color: #11733F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div><div style="min-width: 0"><div class="l">연결 정상</div><div class="v">3대</div></div></div><div class="st"><div class="ib" style="background: #FDECEC; color: #B42830"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 11v5M12 8h.01"></path></svg></div><div style="min-width: 0"><div class="l">응답 없음</div><div class="v">1대</div></div></div><div class="st"><div class="ib" style="background: #FFF1DE; color: #9A5300"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"></path><circle cx="8.5" cy="8.5" r="1.5"></circle></svg></div><div style="min-width: 0"><div class="l">출력 미지정 상품</div><div class="v">1개</div></div></div></section>
+<section class="card" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 16px">
+<button class="btn" style="min-width: 200px; justify-content: flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6"></path></svg>강남역점 <span class="muted">S001</span></button>
+<select class="sel" aria-label="대분류"><option>대분류 전체</option></select>
+<select class="sel" aria-label="중분류"><option>중분류 전체</option></select>
+<label class="search" style="flex: 1 1 220px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="inp" placeholder="상품명 또는 코드" aria-label="상품 검색"></label>
+<label class="row muted" style="gap: 6px"><input type="checkbox" checked>터치키 등록 상품만</label>
+<button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V4H4v12h4"></path></svg>다른 매장 설정 복사</button>
+</section>
+<section class="card" style="display: flex; flex-direction: column; gap: 14px">
+<div class="between"><h2 class="h2">프린터 <span class="muted" style="font-weight: 400">4</span></h2><span class="muted">카드를 누르면 이름·IP·부가정보를 고칠 수 있어요.</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px"><div style="border-radius: 14px; border: 1px solid #F2D15C; background: #FFFBE6; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div class="between"><div style="width: 36px; height: 36px; border-radius: 10px; background: #F5F6F8; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4E5968" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5v-7h14v7h-2M7 14h10v6H7z"></path></svg></div><span class="chip ok dot">연결됨</span></div>
+<div><b style="font-size: 15px">주방 메인</b><div class="muted">프린터 01 · 192.168.0.21</div></div>
+<div class="between"><span class="muted">연결 상품 42개</span><button class="btn sm ic g" aria-label="주방 메인 설정"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button></div></div><div style="border-radius: 14px; border: 1px solid #E8EAEE; background: #fff; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div class="between"><div style="width: 36px; height: 36px; border-radius: 10px; background: #F5F6F8; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4E5968" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5v-7h14v7h-2M7 14h10v6H7z"></path></svg></div><span class="chip ok dot">연결됨</span></div>
+<div><b style="font-size: 15px">음료 바</b><div class="muted">프린터 02 · 192.168.0.22</div></div>
+<div class="between"><span class="muted">연결 상품 18개</span><button class="btn sm ic g" aria-label="음료 바 설정"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button></div></div><div style="border-radius: 14px; border: 1px solid #E8EAEE; background: #fff; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div class="between"><div style="width: 36px; height: 36px; border-radius: 10px; background: #F5F6F8; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4E5968" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5v-7h14v7h-2M7 14h10v6H7z"></path></svg></div><span class="chip red dot">응답 없음</span></div>
+<div><b style="font-size: 15px">디저트</b><div class="muted">프린터 03 · 192.168.0.23</div></div>
+<div class="between"><span class="muted">연결 상품 9개</span><button class="btn sm ic g" aria-label="디저트 설정"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button></div></div><div style="border-radius: 14px; border: 1px solid #E8EAEE; background: #fff; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div class="between"><div style="width: 36px; height: 36px; border-radius: 10px; background: #F5F6F8; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4E5968" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5v-7h14v7h-2M7 14h10v6H7z"></path></svg></div><span class="chip ok dot">연결됨</span></div>
+<div><b style="font-size: 15px">포장 카운터</b><div class="muted">프린터 04 · 192.168.0.24</div></div>
+<div class="between"><span class="muted">연결 상품 0개</span><button class="btn sm ic g" aria-label="포장 카운터 설정"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button></div></div><button class="drop" style="border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font: inherit; min-height: 150px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span>프린터 추가</span></button></div>
+</section>
+<section class="card flush">
+<div class="card-h"><h2 class="h2">상품별 출력 프린터</h2><div class="row"><span class="chip warn">미지정 1개</span><button class="btn sm d">선택 상품 일괄 연결</button></div></div>
+<div class="tw"><table class="t mp" style="width: 100%"><thead><tr><th scope="col" style="width: 6%"><input type="checkbox" aria-label="전체 선택"></th><th scope="col" style="width: 16%">소분류</th><th scope="col" style="width: 34%">상품</th><th scope="col" style="width: 44%">출력 프린터</th></tr></thead><tbody>
+<tr><td><input type="checkbox" aria-label="선택"></td><td><span class="muted">샌드위치</span></td><td><div style="display: flex; flex-direction: column"><span style="font-weight: 500">일반샌드위치</span><span class="muted">000002</span></div></td><td><div class="row" style="gap: 4px"><span class="chip blue">주방 메인</span><button class="btn sm g" style="height: 24px; padding: 0 8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>연결</button></div></td></tr>
+<tr><td><input type="checkbox" aria-label="선택"></td><td><span class="muted">파티스리</span></td><td><div style="display: flex; flex-direction: column"><span style="font-weight: 500">고기</span><span class="muted">000003</span></div></td><td><div class="row" style="gap: 4px"><span class="chip blue">주방 메인</span><button class="btn sm g" style="height: 24px; padding: 0 8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>연결</button></div></td></tr>
+<tr><td><input type="checkbox" aria-label="선택"></td><td><span class="muted">ICE커피</span></td><td><div style="display: flex; flex-direction: column"><span style="font-weight: 500">ICE 카푸치노</span><span class="muted">000028</span></div></td><td><div class="row" style="gap: 4px"><span class="chip blue">음료 바</span><button class="btn sm g" style="height: 24px; padding: 0 8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>연결</button></div></td></tr>
+<tr><td><input type="checkbox" aria-label="선택"></td><td><span class="muted">샌드위치</span></td><td><div style="display: flex; flex-direction: column"><span style="font-weight: 500">런치 스페셜</span><span class="muted">000010</span></div></td><td><div class="row" style="gap: 4px"><span class="chip blue">주방 메인</span><span class="chip blue">포장 카운터</span><button class="btn sm g" style="height: 24px; padding: 0 8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>연결</button></div></td></tr>
+<tr><td><input type="checkbox" aria-label="선택"></td><td><span class="muted">디저트</span></td><td><div style="display: flex; flex-direction: column"><span style="font-weight: 500">치즈케이크</span><span class="muted">000041</span></div></td><td><div class="row" style="gap: 4px"><span class="chip red">디저트</span><button class="btn sm g" style="height: 24px; padding: 0 8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>연결</button></div></td></tr>
+<tr><td><input type="checkbox" aria-label="선택"></td><td><span class="muted">파티스리</span></td><td><div style="display: flex; flex-direction: column"><span style="font-weight: 500">양푼잼배운동갈비찜</span><span class="muted">000008</span></div></td><td><span class="row" style="gap: 6px"><span class="chip warn">미지정</span><button class="btn sm g" style="height: 24px; padding: 0 8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>연결</button></span></td></tr>
+</tbody></table></div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>
